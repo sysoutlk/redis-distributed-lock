@@ -1,0 +1,33 @@
+server:
+  port: 9002
+
+spring:
+  application:
+    name: redis-distributed-lock
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: -1ms
+
+#分布式锁配置
+redis:
+  lock:
+    #默认锁超时时间(秒)
+    default-expire-time: 30
+    #默认等待锁的时间(毫秒)
+    default-wait-time: 5000
+    #锁前缀
+    lock-prefix: "distributed:lock:"
+
+logging:
+  level:
+    com.example.redisdistributedlock: debug
